@@ -17,6 +17,11 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import java.util.List;
 
 @Configuration
 @EnableWebSecurity
@@ -32,10 +37,16 @@ public class SecurityConfig {
                 .sessionManagement(s ->
                         s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/swagger-ui/index.html", "/v3/api-docs").permitAll()
-                        .requestMatchers("/login").permitAll()
+                        .requestMatchers("/swagger-ui", "/swagger-ui/index.html", "/v3/api-docs").permitAll()
+                        .requestMatchers("/login", "/register").permitAll()
+                        .requestMatchers("/profile").authenticated()
+                        .requestMatchers("/courses/all", "/courses/view/", "/groups/all", "/groups/view/", "/students/all", "/students/view/").permitAll()
+                        .requestMatchers("/courses/add",  "/groups/add",  "/students/add").authenticated()
+                        .requestMatchers("/courses/edit/", "/students/edit/", "/students/delete/", "/groups/edit/", "/students/join-group", "/groups/take-course").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
+                .cors(cors ->
+                        cors.configurationSource(corsConfigurationSource()))
                 .addFilterBefore(jwtAuthFilter,
                         UsernamePasswordAuthenticationFilter.class)
                 .build();
@@ -45,6 +56,20 @@ public class SecurityConfig {
     public AuthenticationManager authManager(
             AuthenticationConfiguration config) throws Exception {
         return config.getAuthenticationManager();
+    }
+
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration config = new CorsConfiguration();
+        config.setAllowedOrigins(List.of("http://localhost:4200", "http://frontend:4200", "http://localhost:4201"));
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        config.setAllowCredentials(true);
+        config.setMaxAge(3600L);
+
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", config);
+        return source;
     }
 }
 

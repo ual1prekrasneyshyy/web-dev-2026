@@ -17,7 +17,7 @@ public class GroupController {
     @Autowired
     private GroupService groupService;
 
-    @GetMapping
+    @GetMapping("/all")
     public ResponseEntity<?> getAllGroups(){
         try{
             List<ViewGroupDto> groups = groupService.getAllGroups();
@@ -27,7 +27,7 @@ public class GroupController {
         }
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/view/{id}")
     public ResponseEntity<?> getGroupById(@PathVariable Long id){
         try{
             ViewGroupDto group = groupService.getGroupById(id);
@@ -40,7 +40,7 @@ public class GroupController {
         }
     }
 
-    @PostMapping
+    @PostMapping("/add")
     public ResponseEntity<?> addGroup(@RequestBody SaveGroupDto dto){
         try{
             ViewGroupDto addedGroup = groupService.addGroup(dto);
@@ -50,7 +50,7 @@ public class GroupController {
         }
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/edit/{id}")
     public ResponseEntity<?> updateGroup(@PathVariable Long id, @RequestBody SaveGroupDto dto){
         try{
             ViewGroupDto updatedGroup = groupService.updateGroup(id, dto);

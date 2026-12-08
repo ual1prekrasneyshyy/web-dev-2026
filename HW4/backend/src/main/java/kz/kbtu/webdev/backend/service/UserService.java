@@ -1,10 +1,15 @@
 package kz.kbtu.webdev.backend.service;
 
 import kz.kbtu.webdev.backend.dto.CreateUserDto;
+import kz.kbtu.webdev.backend.dto.UserProfileDto;
 import kz.kbtu.webdev.backend.entity.User;
+import kz.kbtu.webdev.backend.mapper.UserMapper;
 import kz.kbtu.webdev.backend.repository.RoleRepository;
 import kz.kbtu.webdev.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -20,6 +25,7 @@ public class UserService implements UserDetailsService {
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
+    private final UserMapper userMapper;
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
@@ -67,5 +73,15 @@ public class UserService implements UserDetailsService {
         u.addRole(roleRepository.findByName("ROLE_USER").orElseThrow(() -> new Exception("Role user does not exists")));
         userRepository.save(u);
         return "OK";
+    }
+
+    public UserProfileDto getCurrentUser() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if(authentication instanceof AnonymousAuthenticationToken){
+            return null;
+        }
+
+        User user = (User) authentication.getPrincipal();
+        return userMapper.toDto(user);
     }
 }

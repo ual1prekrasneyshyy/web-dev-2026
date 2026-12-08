@@ -16,7 +16,7 @@ public class CourseController {
     @Autowired
     private CourseService courseService;
 
-    @GetMapping
+    @GetMapping("/all")
     public ResponseEntity<?> getAllCourses(){
         try {
             List<ViewCourseDto> courses = courseService.getAllCourses();
@@ -26,7 +26,7 @@ public class CourseController {
         }
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/view/{id}")
     public ResponseEntity<?> getCourseById(@PathVariable("id") Long id){
         try {
             ViewCourseDto course = courseService.getCourseById(id);
@@ -39,17 +39,17 @@ public class CourseController {
         }
     }
 
-    @PostMapping
+    @PostMapping("/add")
     public ResponseEntity<?> addCourse(@RequestBody SaveCourseDto dto){
         try{
             ViewCourseDto addedCourse = courseService.addCourse(dto);
-            return ResponseEntity.ok(addedCourse);
+            return new ResponseEntity<>(addedCourse, HttpStatus.CREATED);
         }catch (Exception e){
             return new ResponseEntity<>(e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/edit/{id}")
     public ResponseEntity<?> updateCourse(@PathVariable("id") Long id, @RequestBody SaveCourseDto dto){
         try {
             ViewCourseDto updatedCourse = courseService.updateCourse(id, dto);

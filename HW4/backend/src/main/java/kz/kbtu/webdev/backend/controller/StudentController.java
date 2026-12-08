@@ -17,7 +17,7 @@ public class StudentController {
     @Autowired
     private StudentService studentService;
 
-    @GetMapping
+    @GetMapping("/all")
     public ResponseEntity<?> getStudents(){
         try{
             List<ViewStudentDto> students = studentService.getAllStudents();
@@ -27,7 +27,7 @@ public class StudentController {
         }
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/view/{id}")
     public ResponseEntity<?> getStudentById(@PathVariable Long id){
         try{
             ViewStudentDto student = studentService.getStudentById(id);
@@ -40,7 +40,7 @@ public class StudentController {
         }
     }
 
-    @PostMapping
+    @PostMapping("/add")
     public ResponseEntity<?> addStudent(@RequestBody SaveStudentDto dto){
         try{
             ViewStudentDto newStudent = studentService.addStudent(dto);
@@ -50,7 +50,7 @@ public class StudentController {
         }
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/edit/{id}")
     public ResponseEntity<?> updateStudent(@PathVariable Long id, @RequestBody SaveStudentDto dto){
         try{
             ViewStudentDto updatedStudent = studentService.updateStudent(id, dto);
@@ -63,7 +63,7 @@ public class StudentController {
         }
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/delete/{id}")
     public ResponseEntity<?> deleteStudent(@PathVariable Long id){
         try{
             studentService.deleteStudent(id);
