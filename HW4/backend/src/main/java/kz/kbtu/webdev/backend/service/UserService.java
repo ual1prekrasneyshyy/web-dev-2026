@@ -17,6 +17,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.Objects;
 import java.util.Optional;
 
 @Service
@@ -43,9 +44,11 @@ public class UserService implements UserDetailsService {
             return "User with with login: " + dto.getLogin() + " already exists!";
         }
 
-        for(String namePart : dto.getFullName().split("\\s+")) {
-            if (dto.getPassword().toLowerCase().contains(namePart.toLowerCase())) {
-                return "Password must not contain a part of your name";
+        if(Objects.nonNull(dto.getFullName())) {
+            for (String namePart : dto.getFullName().split("\\s+")) {
+                if (dto.getPassword().toLowerCase().contains(namePart.toLowerCase())) {
+                    return "Password must not contain a part of your name";
+                }
             }
         }
 

@@ -1,0 +1,40 @@
+services:
+  frontend:
+    build: ./frontend
+    container_name: hw4-frontend-container
+    depends_on:
+      - backend
+    # environment:
+    #   - API_URL = "http://backend:${BACKEND_INTERNAL_PORT}"
+    ports:
+      - "${FRONTEND_EXTERNAL_PORT}:${FRONTEND_INTERNAL_PORT}"
+
+
+  backend:
+    build: ./backend
+    container_name: hw4-backend-container
+    depends_on:
+      - db
+    environment:
+      - DB_NAME=${DB_NAME}
+      - DB_USR=${DB_USR}
+      - DB_PWD=${DB_PWD}
+      - DB_PORT=${DB_INTERNAL_PORT}
+      - JWT_SECRET=${JWT_SECRET}
+    ports:
+      - "${BACKEND_EXTERNAL_PORT}:${BACKEND_INTERNAL_PORT}"
+
+  db:
+    image: postgres
+    container_name: hw4-db-container
+    environment:
+      - POSTGRES_USER=${DB_USR}
+      - POSTGRES_PASSWORD=${DB_PWD}
+      - POSTGRES_DB=${DB_NAME}
+    ports:
+      - "${DB_EXTERNAL_PORT}:${DB_INTERNAL_PORT}"
+    volumes:
+      - db-data:/var/lib/postgresql
+
+volumes:
+  db-data:

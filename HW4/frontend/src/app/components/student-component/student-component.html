@@ -1,0 +1,7 @@
+<ul>
+    @for (student of students; track student.studentId) {
+        <li>{{ student.nickName }}</li>
+    } @empty {
+      <li>No students</li>
+    }
+</ul>
