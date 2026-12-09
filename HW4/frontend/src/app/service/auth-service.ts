@@ -11,7 +11,7 @@ export class AuthService {
     }
 
     public login(login: Login): Observable<TokenContainer> {
-        return this.http.post<TokenContainer>(`http://localhost:8080/login`, login)
+        return this.http.post<TokenContainer>(`http://localhost:8081/auth/login`, login)
             .pipe(map(res => {
                 localStorage.setItem('token', res['token'])
                 return res;
@@ -19,7 +19,7 @@ export class AuthService {
     }
 
     public getProfileData(): Observable<Profile> {
-        return this.http.get<Profile>('http://localhost:8080/profile');
+        return this.http.get<Profile>('http://localhost:8081/user/profile');
     }
 }
 

@@ -9,10 +9,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Objects;
 
+@RequestMapping("/auth")
 @RestController
 public class AuthController {
     @Autowired
@@ -20,6 +22,7 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequestDto requestDto) {
+        System.out.println("Authentication...");
         LoginResponseDto responseDto = authService.authenticate(requestDto);
 
         if(Objects.nonNull(responseDto)) {

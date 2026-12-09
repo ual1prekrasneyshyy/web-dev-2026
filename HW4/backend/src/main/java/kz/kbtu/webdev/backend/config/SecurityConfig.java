@@ -38,12 +38,12 @@ public class SecurityConfig {
                         s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/swagger-ui", "/swagger-ui/index.html", "/v3/api-docs").permitAll()
-                        .requestMatchers("/login", "/register").permitAll()
-                        .requestMatchers("/profile").authenticated()
-                        .requestMatchers("/courses/all", "/courses/view/", "/groups/all", "/groups/view/", "/students/all", "/students/view/").permitAll()
+                        .requestMatchers("/auth/login", "/users/register").permitAll()
+                        .requestMatchers("/users/profile").authenticated()
+                        .requestMatchers("/courses/all", "/courses/view/**", "/groups/all", "/groups/view/**", "/students/all", "/students/view/**").permitAll()
                         .requestMatchers("/courses/add",  "/groups/add",  "/students/add").authenticated()
-                        .requestMatchers("/courses/edit/", "/students/edit/", "/students/delete/", "/groups/edit/", "/students/join-group", "/groups/take-course").hasRole("ADMIN")
-                        .anyRequest().authenticated()
+                        .requestMatchers("/courses/edit/**", "/groups/edit/**", "/students/edit/**", "/students/delete/**", "/students/join-group", "/groups/take-course").hasRole("ADMIN")
+                        .anyRequest().permitAll()
                 )
                 .cors(cors ->
                         cors.configurationSource(corsConfigurationSource()))
@@ -61,9 +61,13 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:4200", "http://frontend:4200", "http://localhost:4201"));
-        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-        config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        config.addAllowedOrigin("http://localhost:4201");
+        config.addAllowedOrigin("http://localhost:4200");
+        config.addAllowedOrigin("http://frontend:4200");
+        config.addAllowedMethod("*");
+        config.addAllowedHeader("*");
+//        config.addAllowedHeader("Content-Type");
+//        config.addAllowedHeader("Authorization");
         config.setAllowCredentials(true);
         config.setMaxAge(3600L);
 

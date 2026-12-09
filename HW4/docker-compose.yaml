@@ -8,6 +8,8 @@ services:
     #   - API_URL = "http://backend:${BACKEND_INTERNAL_PORT}"
     ports:
       - "${FRONTEND_EXTERNAL_PORT}:${FRONTEND_INTERNAL_PORT}"
+    networks:
+      - lms
 
 
   backend:
@@ -23,6 +25,8 @@ services:
       - JWT_SECRET=${JWT_SECRET}
     ports:
       - "${BACKEND_EXTERNAL_PORT}:${BACKEND_INTERNAL_PORT}"
+    networks:
+      - lms
 
   db:
     image: postgres
@@ -35,6 +39,11 @@ services:
       - "${DB_EXTERNAL_PORT}:${DB_INTERNAL_PORT}"
     volumes:
       - db-data:/var/lib/postgresql
+    networks:
+      - lms
 
 volumes:
   db-data:
+
+networks:
+  lms:

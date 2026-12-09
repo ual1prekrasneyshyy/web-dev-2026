@@ -1,20 +1,17 @@
 package kz.kbtu.webdev.backend.controller;
 
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import kz.kbtu.webdev.backend.dto.CreateUserDto;
 import kz.kbtu.webdev.backend.dto.UserProfileDto;
 import kz.kbtu.webdev.backend.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Objects;
 
 @RestController
+@RequestMapping("/users")
 @RequiredArgsConstructor
 public class UserController {
     private final UserService userService;
@@ -33,6 +30,7 @@ public class UserController {
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody CreateUserDto dto) {
         try {
+            System.out.println(dto);
             String msg = userService.createUser(dto);
             if (msg.equals("OK")) {
                 return new ResponseEntity<>(HttpStatus.CREATED);

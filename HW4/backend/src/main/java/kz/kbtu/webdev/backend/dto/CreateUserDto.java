@@ -1,7 +1,6 @@
 package kz.kbtu.webdev.backend.dto;
 
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.LocalDate;
 

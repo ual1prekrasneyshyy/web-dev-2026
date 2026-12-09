@@ -9,6 +9,6 @@ export class StudentService {
     }
 
     public getAllStudents(): Observable<Student[]> {
-        return this.http.get<Student[]>('http://loclahost:8080/students/all');
+        return this.http.get<Student[]>('http://localhost:8081/students/all');
     }
 }
