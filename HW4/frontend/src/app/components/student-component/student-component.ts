@@ -15,6 +15,7 @@ export class StudentComponent implements OnInit {
 
     ngOnInit() {
         this.studentService.getAllStudents().subscribe(students => {
+          console.log("Loaded ...");
             this.students = students;
         });
     }
