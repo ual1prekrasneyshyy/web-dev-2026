@@ -1,3 +1,4 @@
-<h1>Profile page</h1>
-<p>Hello, dear: {{ profile.fullName }}</p>
-{{ profile.isAdmin ? 'You are an admin' : 'You are a simple user' }}
+<h3>{{ profile()?.admin ? 'Admin' : 'User' }} profile page</h3>
+<h4>{{ profile()?.fullName }}</h4>
+<h5>Birth date: {{ profile()?.birthDate }}</h5>
+

@@ -22,7 +22,6 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequestDto requestDto) {
-        System.out.println("Authentication...");
         LoginResponseDto responseDto = authService.authenticate(requestDto);
 
         if(Objects.nonNull(responseDto)) {

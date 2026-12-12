@@ -1,14 +1,15 @@
 import {HttpClient} from '@angular/common/http';
-import {Observable} from 'rxjs';
 import {Student} from '../dto/student';
-import {Injectable} from '@angular/core';
+import {inject, Service} from '@angular/core';
+import {Observable} from 'rxjs';
+import {environment} from '../../environments/environment';
 
-@Injectable()
+@Service()
 export class StudentService {
-    constructor(private http: HttpClient) {
-    }
+    private backendUrl = environment.backendUrl;
+    private http = inject(HttpClient);
 
     public getAllStudents(): Observable<Student[]> {
-        return this.http.get<Student[]>('http://localhost:8081/students/all');
+      return this.http.get<Student[]>(`${this.backendUrl}/students/all`);
     }
 }

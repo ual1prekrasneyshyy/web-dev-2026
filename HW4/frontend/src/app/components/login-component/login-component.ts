@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import {Component, inject, input, signal} from '@angular/core';
 import {Router} from '@angular/router';
 import {AuthService} from '../../service/auth-service';
+import {form} from '@angular/forms/signals';
 
 @Component({
   selector: 'app-login-component',
@@ -9,14 +10,19 @@ import {AuthService} from '../../service/auth-service';
   templateUrl: './login-component.html',
 })
 export class LoginComponent {
-    login: string = ''
-    password: string = ''
+    private auth = inject(AuthService);
+    private router = inject(Router);
 
-    constructor(private auth: AuthService, private router: Router) {
-    }
+    private loginModel = signal({
+        login: '',
+        password: '',
+    });
+
+    protected loginForm = form(this.loginModel);
+
 
     onLogin() {
-        this.auth.login({login: this.login, password: this.password}).subscribe(_ => {
+        this.auth.login(this.loginModel()).subscribe(_ => {
             this.router.navigate(['/profile']);
         });
     }

@@ -3,12 +3,17 @@ import { RouterModule, Routes } from '@angular/router';
 import {StudentComponent} from './components/student-component/student-component';
 import {ProfileComponent} from './components/profile-component/profile-component';
 import {LoginComponent} from './components/login-component/login-component';
+import {HomeComponent} from './components/home-component/home-component';
+import {RegisterComponent} from './components/register-component/register-component';
+import {authenticationGuardGuard} from './guards/authentication-guard-guard';
+import {anonymousGuardGuard} from './guards/anonymous-guard-guard';
 
 const routes: Routes = [
-    {path: '', redirectTo: '/students', pathMatch: 'full'},
-    {path: 'profile', component: ProfileComponent},
-    {path: 'students', component: StudentComponent},
-    {path: 'login', component: LoginComponent},
+    {path: '', component: HomeComponent},
+    {path: 'profile', component: ProfileComponent, canActivate: [authenticationGuardGuard]},
+    {path: 'students', component: StudentComponent, canActivate: [authenticationGuardGuard]},
+    {path: 'login', component: LoginComponent, canActivate: [anonymousGuardGuard]},
+    {path: 'register', component: RegisterComponent, canActivate: [anonymousGuardGuard]},
 ];
 
 @NgModule({

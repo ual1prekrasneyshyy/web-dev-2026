@@ -1,4 +1,4 @@
-import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { inject, NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
@@ -7,12 +7,22 @@ import { StudentService } from './service/student-service';
 import { LoginComponent } from './components/login-component/login-component';
 import { FormsModule } from '@angular/forms';
 import { ProfileComponent } from './components/profile-component/profile-component';
-import {AuthService} from './service/auth-service';
+import { AuthService } from './service/auth-service';
+import { FormField } from '@angular/forms/signals';
+import { RegisterComponent } from './components/register-component/register-component';
+import { HomeComponent } from './components/home-component/home-component';
 
 @NgModule({
-  declarations: [App,StudentComponent, LoginComponent, ProfileComponent],
-  imports: [BrowserModule, AppRoutingModule, FormsModule],
-  providers: [provideBrowserGlobalErrorListeners(), StudentService, AuthService],
-  bootstrap: [App],
+    declarations: [
+        App,
+        StudentComponent,
+        LoginComponent,
+        ProfileComponent,
+        RegisterComponent,
+        HomeComponent,
+    ],
+    imports: [BrowserModule, AppRoutingModule, FormsModule, FormField],
+    providers: [provideBrowserGlobalErrorListeners(), StudentService, AuthService],
+    bootstrap: [App],
 })
 export class AppModule {}

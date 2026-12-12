@@ -1,6 +1,7 @@
-import {Component, OnInit} from '@angular/core';
-import {Student} from '../../dto/student';
+import {Component, inject, OnInit, signal} from '@angular/core';
 import {StudentService} from '../../service/student-service';
+import {toSignal} from '@angular/core/rxjs-interop';
+
 
 @Component({
   selector: 'app-student-component',
@@ -8,15 +9,8 @@ import {StudentService} from '../../service/student-service';
   styleUrl: './student-component.css',
   templateUrl: './student-component.html',
 })
-export class StudentComponent implements OnInit {
-    students: Student[] = [];
+export class StudentComponent {
+    private studentService = inject(StudentService);
+    protected students = toSignal(this.studentService.getAllStudents());
 
-    constructor (private studentService: StudentService) { }
-
-    ngOnInit() {
-        this.studentService.getAllStudents().subscribe(students => {
-          console.log("Loaded ...");
-            this.students = students;
-        });
-    }
 }

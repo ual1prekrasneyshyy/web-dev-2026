@@ -2,6 +2,7 @@ package kz.kbtu.webdev.backend.service;
 
 import kz.kbtu.webdev.backend.dto.LoginRequestDto;
 import kz.kbtu.webdev.backend.dto.LoginResponseDto;
+import kz.kbtu.webdev.backend.entity.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -23,8 +24,8 @@ public class AuthService {
 
     public LoginResponseDto authenticate(LoginRequestDto dto) {
         authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(dto.getLogin(), dto.getPassword()));
-        UserDetails userDetails = userService.loadUserByUsername(dto.getLogin());
-        String token = jwtService.generateToken(userDetails);
-        return new LoginResponseDto(token);
+        User user = (User) userService.loadUserByUsername(dto.getLogin());
+        String token = jwtService.generateToken(user);
+        return new LoginResponseDto(token, user.getFullName());
     }
 }
