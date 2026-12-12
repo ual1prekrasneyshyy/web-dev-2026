@@ -12,7 +12,6 @@ import org.mapstruct.Mapping;
 public interface UserMapper {
 
     @Mapping(source = "username", target = "login")
-//    @Mapping(target = "age", ignore = true)
     @Mapping(target = "admin", expression = "java(isAdmin(user))")
     UserProfileDto toDto(User user);
 

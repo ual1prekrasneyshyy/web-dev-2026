@@ -4,8 +4,8 @@ services:
     container_name: hw4-frontend-container
     depends_on:
       - backend
-    # environment:
-    #   - API_URL = "http://backend:${BACKEND_INTERNAL_PORT}"
+    environment:
+      - BACKEND_URL="http://localhost:${BACKEND_EXTERNAL_PORT}"
     ports:
       - "${FRONTEND_EXTERNAL_PORT}:${FRONTEND_INTERNAL_PORT}"
     networks:
