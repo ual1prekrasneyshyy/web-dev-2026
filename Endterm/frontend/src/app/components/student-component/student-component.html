@@ -1,0 +1,35 @@
+<h3>Students page</h3>
+
+<table>
+    <thead>
+    <tr>
+        <th>Id</th>
+        <th>Nickname</th>
+        <th>Full name</th>
+        <th>GPA</th>
+        <th>Group</th>
+        <th>Courses</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    @for (student of students(); track student.studentId) {
+        <tr>
+            <td>{{ student.studentId }}</td>
+            <td>{{ student.nickName }}</td>
+            <td>{{ student.fullName }}</td>
+            <td>{{ student.gpa }}</td>
+            <td>{{ student.groupName }}</td>
+            <td>
+                @for (course of student.takenCourses; track $index) {
+                    <p>{{ course }}</p>
+                } @empty {
+                    No courses
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+

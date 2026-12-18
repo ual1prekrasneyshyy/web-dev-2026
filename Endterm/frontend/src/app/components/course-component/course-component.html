@@ -1,0 +1,97 @@
+<h3>Courses Panel</h3>
+
+<button (click)="isAdding.set(true)" class="waves-effect waves-light btn">Add Courses</button>
+
+<table>
+    <thead>
+    <tr>
+        <th>Id</th>
+        <th>Code</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Credits</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+        @if (isAdding()) {
+            <tr>
+                <td>-</td>
+                <td>
+                    <div class="input-field">
+                        <input id="courseCode" type="text" class="validate" [formField]="addForm.courseCode" />
+                        <label for="courseCode">Code</label>
+                    </div>
+                </td>
+                <td>
+                    <div class="input-field">
+                        <input id="courseName" type="text" class="validate" [formField]="addForm.courseName" />
+                        <label for="courseName">Name</label>
+                    </div>
+                </td>
+                <td>
+                    <div class="input-field">
+                        <input id="description" type="text" class="validate" [formField]="addForm.description" />
+                        <label for="description">Description</label>
+                    </div>
+                </td>
+                <td>
+                    <div class="input-field">
+                        <input id="credits" type="number" class="validate" [formField]="addForm.credits" />
+                        <label for="credits">Credits</label>
+                    </div>
+                </td>
+                <td>
+                    <button (click)="onAdd()" class="waves-effect waves-light btn">Add</button>
+                </td>
+            </tr>
+        }
+
+    @for (course of courses(); track course.courseId) {
+        @if (isUpdating() && updateCourseModel().courseId === course.courseId) {
+            <tr>
+                <td>{{course.courseId}}</td>
+                <td>
+                    <div class="input-field">
+                        <input id="courseCode" type="text" class="validate" [formField]="updateForm.courseCode" />
+                        <label for="courseCode">Code</label>
+                    </div>
+                </td>
+                <td>
+                    <div class="input-field">
+                        <input id="courseName" type="text" class="validate" [formField]="updateForm.courseName" />
+                        <label for="courseName">Name</label>
+                    </div>
+                </td>
+                <td>
+                    <div class="input-field">
+                        <input id="description" type="text" class="validate" [formField]="updateForm.description" />
+                        <label for="description">Description</label>
+                    </div>
+                </td>
+                <td>
+                    <div class="input-field">
+                        <input id="credits" type="number" class="validate" [formField]="updateForm.credits" />
+                        <label for="credits">Credits</label>
+                    </div>
+                </td>
+                <td>
+                    <button (click)="onUpdate(course.courseId)" class="waves-effect waves-light btn">Update</button>
+                </td>
+            </tr>
+        } @else {
+            <tr>
+                <td>{{ course.courseId }}</td>
+                <td>{{ course.courseCode }}</td>
+                <td>{{ course.courseName }}</td>
+                <td>{{ course.description }}</td>
+                <td>{{ course.credits }}</td>
+                <td>
+                    <button (click)="onChooseToEdit(course.courseId)" class="waves-effect waves-light btn">Edit</button>
+                </td>
+            </tr>
+        }
+    }
+    </tbody>
+</table>

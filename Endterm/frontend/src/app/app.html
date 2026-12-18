@@ -1,0 +1,21 @@
+<div class="container">
+    <nav>
+        <div class="nav-wrapper">
+            <a routerLink="/" class="brand-logo">LMS</a>
+            <ul id="nav-mobile" class="right hide-on-med-and-down">
+                <li><a routerLink="/">Home</a></li>
+                <li><a routerLink="/courses">Courses</a></li>
+                @if (currentUser() != undefined && currentUser() != null) {
+<!--                    <li><a routerLink="/students">Groups</a></li>-->
+                    <li><a routerLink="/students">Students</a></li>
+                    <li><a routerLink="/profile">{{ currentUser()?.fullName }}</a></li>
+                    <li><a (click)="logout()">Logout</a></li>
+                } @else {
+                    <li><a routerLink="/register">Registration</a></li>
+                    <li><a routerLink="/login">Login</a></li>
+                }
+            </ul>
+        </div>
+    </nav>
+    <router-outlet></router-outlet>
+</div>
