@@ -1,5 +1,109 @@
 <h3>Students page</h3>
 
+@if (studentsResource.hasValue()) {
+  <form class="row" (ngSubmit)="reload()">
+    <div class="col s12">
+      <div class="row">
+        <div class="input-field col s3">
+          <input id="name" type="text" [formField]="filtrationForm.name">
+          <label for="name">Name</label>
+        </div>
+        <div class="input-field col s2">
+          <input id="min_gpa" type="number" [formField]="filtrationForm.min_gpa">
+          <label for="min_gpa">Min gpa</label>
+        </div>
+        <div class="input-field col s2">
+          <input id="max_gpa" type="number" [formField]="filtrationForm.max_gpa">
+          <label for="max_gpa">Max gpa</label>
+        </div>
+        @if (groupsResource.hasValue()) {
+          <div class="input-field col s3">
+            <select id="group" class="browser-default" [formField]="filtrationForm.group_id">
+              @for (group of groupsResource.value(); track group.groupId) {
+                <option [value]="group.groupId">{{group.groupName}}</option>
+              }
+            </select>
+            <label class="active" for="group">Group</label>
+          </div>
+        }
+        <div class="col s2">
+          <button class="waves-effect waves-light btn" type="submit">Search</button>
+        </div>
+      </div>
+    </div>
+    <div class="col s12">
+      <div class="row">
+        <div class="input-field col s2">
+          <select id="sort_param_1" class="browser-default" [formField]="filtrationForm.sort_param_1">
+            <option value="fullName" >Full name</option>
+            <option value="group" >Group</option>
+            <option value="gpa" >Gpa</option>
+          </select>
+          <label class="active" for="sort_param_1">First sort param</label>
+        </div>
+        @if (filtrationModel().sort_param_1) {
+          <div class="input-field col s2">
+            <select id="sort_order_1" class="browser-default" [formField]="filtrationForm.sort_order_1">
+              <option value="ASC" >ASC</option>
+              <option value="DESC" >DESC</option>
+            </select>
+            <label class="active" for="sort_order_1">Sort by</label>
+          </div>
+          @if(filtrationModel().sort_order_1) {
+            <div class="input-field col s2">
+              <select id="sort_param_2" class="browser-default" [formField]="filtrationForm.sort_param_2">
+                @if (filtrationModel().sort_param_1 != "fullName") {
+                  <option value="fullName" >Full name</option>
+                }
+                @if (filtrationModel().sort_param_1 != "group") {
+                <option value="group" >Group</option>
+                }
+                @if (filtrationModel().sort_param_1 != "gpa") {
+                <option value="gpa" >Gpa</option>
+                }
+              </select>
+              <label class="active" for="sort_param_2">Second sort param</label>
+            </div>
+            @if(filtrationModel().sort_param_2) {
+              <div class="input-field col s2">
+                <select id="sort_order_2" class="browser-default" [formField]="filtrationForm.sort_order_2">
+                  <option value="ASC" >ASC</option>
+                  <option value="DESC" >DESC</option>
+                </select>
+                <label class="active" for="sort_order_2">Sort by</label>
+              </div>
+              @if(filtrationModel().sort_order_2) {
+                <div class="input-field col s2">
+                  <select id="sort_param_3" class="browser-default" [formField]="filtrationForm.sort_param_3">
+                    @if (filtrationModel().sort_param_1 != "fullName" && filtrationModel().sort_param_2 != "fullName") {
+                      <option value="fullName" >Full name</option>
+                    }
+                    @if (filtrationModel().sort_param_1 != "group" && filtrationModel().sort_param_2 != "group") {
+                      <option value="group" >Group</option>
+                    }
+                    @if (filtrationModel().sort_param_1 != "gpa" && filtrationModel().sort_param_2 != "gpa") {
+                      <option value="gpa" >Gpa</option>
+                    }
+                  </select>
+                  <label class="active" for="sort_param_3">Third sort param</label>
+                </div>
+                @if(filtrationModel().sort_param_3){
+                  <div class="input-field col s2">
+                    <select id="sort_order_3" class="browser-default" [formField]="filtrationForm.sort_order_3">
+                      <option value="ASC" >ASC</option>
+                      <option value="DESC" >DESC</option>
+                    </select>
+                    <label class="active" for="sort_order_3">Sort by</label>
+                  </div>
+                }
+              }
+            }
+          }
+        }
+      </div>
+    </div>
+  </form>
+
 <table>
     <thead>
     <tr>
@@ -13,7 +117,7 @@
     </thead>
 
     <tbody>
-    @for (student of students(); track student.studentId) {
+    @for (student of studentsResource.value().content; track student.studentId) {
         <tr>
             <td>{{ student.studentId }}</td>
             <td>{{ student.nickName }}</td>
@@ -24,12 +128,31 @@
                 @for (course of student.takenCourses; track $index) {
                     <p>{{ course }}</p>
                 } @empty {
-                    No courses
+                    <span>No courses</span>
                 }
             </td>
         </tr>
     }
     </tbody>
 </table>
+<ul class="pagination">
+  @if(currentPage() > 0) {
+  <li class="disabled"><a (click)="move(currentPage()-1)"><i class="material-icons">chevron_left</i></a></li>
+  }
+
+  @for (i of pageNumbers(); track i) {
+    @if(currentPage() === i) {
+      <li class="active"><a (click)="move(i)">{{i+1}}</a></li>
+    } @else {
+      <li class="waves-effect"><a (click)="move(i)">{{i+1}}</a></li>
+    }
+  }
+  @if(currentPage() < studentsResource.value().pages-1) {
+  <li class="waves-effect"><a (click)="move(currentPage()+1)"><i class="material-icons">chevron_right</i></a></li>
+  }
+</ul>
+}
+
+
 
 

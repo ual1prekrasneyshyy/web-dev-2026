@@ -6,3 +6,9 @@ export interface Student {
     groupName: string;
     takenCourses: string[];
 }
+
+export interface ResponseContainer {
+    content: Student[];
+    pages: number;
+    count: number;
+}

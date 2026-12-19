@@ -286,12 +286,12 @@
       "response": []
     },
     {
-      "name": "View all students",
+      "name": "View all students Filtering",
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8081/students/all",
+          "raw": "http://localhost:8081/students/all?name=os",
           "protocol": "http",
           "host": [
             "localhost"
@@ -300,6 +300,114 @@
           "path": [
             "students",
             "all"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "os"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "View all students sorting",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/students/all?sort_param_1=gpa&sort_order_1=ASC&sort_param_2=fullName&sort_order_2=ASC&page=2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "students",
+            "all"
+          ],
+          "query": [
+            {
+              "key": "sort_param_1",
+              "value": "gpa"
+            },
+            {
+              "key": "sort_order_1",
+              "value": "ASC"
+            },
+            {
+              "key": "sort_param_2",
+              "value": "fullName"
+            },
+            {
+              "key": "sort_order_2",
+              "value": "ASC"
+            },
+            {
+              "key": "page",
+              "value": "2"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "View all students Pagination",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/students/all?size=15&page=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "students",
+            "all"
+          ],
+          "query": [
+            {
+              "key": "size",
+              "value": "15"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "View all students Pagination + Filter",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/students/all?min_gpa=3.3&size=4",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "students",
+            "all"
+          ],
+          "query": [
+            {
+              "key": "min_gpa",
+              "value": "3.3"
+            },
+            {
+              "key": "size",
+              "value": "4"
+            }
           ]
         }
       },
