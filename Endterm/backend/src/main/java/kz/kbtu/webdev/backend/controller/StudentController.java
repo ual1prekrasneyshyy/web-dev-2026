@@ -9,7 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/students")
@@ -18,10 +18,36 @@ public class StudentController {
     private StudentService studentService;
 
     @GetMapping("/all")
-    public ResponseEntity<?> getStudents(){
+    public ResponseEntity<?> getStudents(
+            @RequestParam(value = "page", required = false, defaultValue = "0") int page,
+            @RequestParam(value = "size", required = false, defaultValue = "10") int size,
+            @RequestParam(value = "name", required = false) String nameKey,
+            @RequestParam(value = "group_id", required = false) Long groupId,
+            @RequestParam(value = "min_gpa", required = false) Double minGpa,
+            @RequestParam(value = "min_gpa", required = false) Double maxGpa,
+            @RequestParam(value = "sort_param_1", required = false) String firstParam,
+            @RequestParam(value = "sort_param_2", required = false) String secondParam,
+            @RequestParam(value = "sort_param_3", required = false) String thirdParam,
+            @RequestParam(value = "sort_order_1", required = false) String firstSortOrder,
+            @RequestParam(value = "sort_order_1", required = false) String secondSortOrder,
+            @RequestParam(value = "sort_order_1", required = false) String thirdSortOrder
+    ){
         try{
-            List<ViewStudentDto> students = studentService.getAllStudents();
-            return ResponseEntity.ok(students);
+            Map<String, Object> responseContainer = studentService.getAllStudents(
+                    page,
+                    size,
+                    nameKey,
+                    groupId,
+                    minGpa,
+                    maxGpa,
+                    firstParam,
+                    secondParam,
+                    thirdParam,
+                    firstSortOrder,
+                    secondSortOrder,
+                    thirdSortOrder
+            );
+            return ResponseEntity.ok(responseContainer);
         }catch (Exception e){
             return new ResponseEntity<>(e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
         }
