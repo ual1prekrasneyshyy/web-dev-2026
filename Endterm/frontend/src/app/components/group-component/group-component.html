@@ -1,0 +1,82 @@
+<h3>Groups Panel</h3>
+
+<button (click)="isAdding.set(true)" class="waves-effect waves-light btn">Add Group</button>
+
+<table>
+  <thead>
+  <tr>
+    <th>Id</th>
+    <th>Name</th>
+    <th>Average Gpa</th>
+    <th>Courses</th>
+    <th>Students</th>
+    <th>Actions</th>
+  </tr>
+  </thead>
+
+  <tbody>
+    @if (isAdding()) {
+      <tr>
+        <td>-</td>
+        <td>
+          <div class="input-field">
+            <input id="groupName" type="text" class="validate" [formField]="addForm.groupName" />
+            <label for="groupName">Name</label>
+          </div>
+        </td>
+        <td>
+          -
+        </td>
+        <td>
+          -
+        </td>
+        <td>
+          -
+        </td>
+        <td>
+          <button (click)="onAdd()" class="waves-effect waves-light btn">Add</button>
+        </td>
+      </tr>
+    }
+
+    @for (group of groupsResource.value(); track group.groupId) {
+        <tr>
+          <td>{{group.groupId}}</td>
+          <td>
+            @if (isUpdating() && updateGroupModel().groupId === group.groupId) {
+              <div class="input-field">
+                <input id="courseName" type="text" class="validate" [formField]="updateForm.groupName" />
+                <label for="courseName">Name</label>
+              </div>
+            } @else {
+              {{ group.groupName }}
+            }
+          </td>
+          <td>{{ group.averageGpa }}</td>
+          <td>
+            @for (course of group.courses; track $index) {
+              <p>{{ course }}</p>
+            } @empty {
+              No courses
+            }
+          </td>
+          <td>
+            @for (student of group.students; track $index) {
+              <p>{{ student }}</p>
+            } @empty {
+              No students
+            }
+          </td>
+          @if (isUpdating() && updateGroupModel().groupId === group.groupId) {
+            <td>
+              <button (click)="onUpdate(group.groupId)" class="waves-effect waves-light btn">Update</button>
+            </td>
+          } @else {
+            <td>
+              <button (click)="onChooseToEdit(group.groupId)" class="waves-effect waves-light btn">Edit</button>
+            </td>
+          }
+        </tr>
+    }
+  </tbody>
+</table>

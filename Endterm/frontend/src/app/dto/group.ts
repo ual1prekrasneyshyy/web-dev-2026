@@ -3,5 +3,9 @@ export interface Group {
     groupName: string;
     averageGpa: number;
     students: string[];
-    course: string[];
+    courses: string[];
+}
+
+export interface SaveGroup {
+    groupName: string;
 }

@@ -8,6 +8,7 @@ import {RegisterComponent} from './components/register-component/register-compon
 import {authenticationGuardGuard} from './guards/authentication-guard-guard';
 import {anonymousGuardGuard} from './guards/anonymous-guard-guard';
 import {CourseComponent} from './components/course-component/course-component';
+import {GroupComponent} from './components/group-component/group-component';
 
 const routes: Routes = [
     {path: '', component: HomeComponent},
@@ -15,7 +16,8 @@ const routes: Routes = [
     {path: 'students', component: StudentComponent, canActivate: [authenticationGuardGuard]},
     {path: 'login', component: LoginComponent, canActivate: [anonymousGuardGuard]},
     {path: 'register', component: RegisterComponent, canActivate: [anonymousGuardGuard]},
-    {path: 'courses', component: CourseComponent}
+    {path: 'courses', component: CourseComponent},
+    {path: 'groups', component: GroupComponent}
 ];
 
 @NgModule({

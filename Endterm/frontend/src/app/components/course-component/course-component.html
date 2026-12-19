@@ -1,6 +1,6 @@
 <h3>Courses Panel</h3>
 
-<button (click)="isAdding.set(true)" class="waves-effect waves-light btn">Add Courses</button>
+<button (click)="isAdding.set(true)" class="waves-effect waves-light btn">Add Course</button>
 
 <table>
     <thead>
@@ -48,7 +48,7 @@
             </tr>
         }
 
-    @for (course of courses(); track course.courseId) {
+    @for (course of coursesResource.value(); track course.courseId) {
         @if (isUpdating() && updateCourseModel().courseId === course.courseId) {
             <tr>
                 <td>{{course.courseId}}</td>

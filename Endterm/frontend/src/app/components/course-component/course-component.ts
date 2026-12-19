@@ -1,6 +1,6 @@
 import {Component, inject, signal} from '@angular/core';
 import {CourseService} from '../../service/course-service';
-import {toSignal} from '@angular/core/rxjs-interop';
+import {rxResource, toSignal} from '@angular/core/rxjs-interop';
 import {form} from '@angular/forms/signals';
 import {Router} from '@angular/router';
 
@@ -14,7 +14,9 @@ export class CourseComponent {
     private courseService = inject(CourseService);
     protected isAdding = signal(false);
     protected isUpdating = signal(false);
-    protected courses = toSignal(this.courseService.getAllGroups());
+    protected coursesResource = rxResource({
+        stream: () => this.courseService.getAllGroups(),
+    });
 
     private addCourseModel = signal({
         courseCode: '',
@@ -37,12 +39,15 @@ export class CourseComponent {
     protected onAdd() {
         this.courseService.addCourse(this.addCourseModel()).subscribe(newCourse => {
             this.isAdding.set(false);
-            this.courses()?.concat(newCourse);
+            this.coursesResource.reload();
+        }, err => {
+            alert("Error");
+            this.isAdding.set(false);
         });
     }
 
     protected onChooseToEdit(id: number) {
-        const chosenCourse = this.courses()?.find(c => c.courseId === id);
+        const chosenCourse = this.coursesResource.value()?.find(c => c.courseId === id);
         if(chosenCourse) {
             this.isUpdating.set(true);
             this.updateCourseModel.set(chosenCourse);
@@ -52,7 +57,10 @@ export class CourseComponent {
     protected onUpdate(id: number) {
         this.courseService.updateCourse(id, this.updateCourseModel()).subscribe(c => {
             this.isUpdating.set(false);
-            // this.courses[ this.courses().indexOf() ] =
+            this.coursesResource.reload();
+        }, err => {
+            alert("Error");
+            this.isUpdating.set(false);
         });
     }
 }
