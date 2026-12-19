@@ -63,9 +63,11 @@ public class StudentService {
                 }
             }
 
+            sort = sort.and(Sort.by(Sort.Direction.ASC, "id"));
+
             pageRequest = PageRequest.of(page, size, sort);
         }else{
-            pageRequest = PageRequest.of(page, size);
+            pageRequest = PageRequest.of(page, size, Sort.by(Sort.Direction.ASC, "id"));
         }
 
         Page<Student> studentsPage;

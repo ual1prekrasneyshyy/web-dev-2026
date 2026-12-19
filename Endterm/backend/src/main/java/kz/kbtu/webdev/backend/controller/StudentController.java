@@ -24,7 +24,7 @@ public class StudentController {
             @RequestParam(value = "name", required = false) String nameKey,
             @RequestParam(value = "group_id", required = false) Long groupId,
             @RequestParam(value = "min_gpa", required = false) Double minGpa,
-            @RequestParam(value = "min_gpa", required = false) Double maxGpa,
+            @RequestParam(value = "max_gpa", required = false) Double maxGpa,
             @RequestParam(value = "sort_param_1", required = false) String firstParam,
             @RequestParam(value = "sort_param_2", required = false) String secondParam,
             @RequestParam(value = "sort_param_3", required = false) String thirdParam,
